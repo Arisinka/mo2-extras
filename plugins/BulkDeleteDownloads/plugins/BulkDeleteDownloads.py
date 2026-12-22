@@ -8,20 +8,44 @@ import os
 from ctypes import wintypes
 
 import mobase # pyright: ignore[reportMissingModuleSource]
-from mobase.widgets import TaskDialog, TaskDialogButton  # pyright: ignore[reportMissingModuleSource]
+try:
+    from mobase.widgets import TaskDialog, TaskDialogButton  # pyright: ignore[reportMissingModuleSource]
+except ImportError:
+    TaskDialog = None
+    TaskDialogButton = None
 
-from PyQt6.QtCore import QAbstractProxyModel, QCoreApplication, QEvent, QObject, QTimer, qWarning
-from PyQt6.QtWidgets import (
-    QAbstractItemView,
-    QApplication,
-    QMenu,
-    QMessageBox,
-    QPushButton,
-    QTreeView,
-)
+try:
+    from PyQt6.QtCore import QAbstractProxyModel, QCoreApplication, QEvent, QObject, QTimer, qWarning
+    from PyQt6.QtWidgets import (
+        QAbstractItemView,
+        QApplication,
+        QMenu,
+        QMessageBox,
+        QPushButton,
+        QTreeView,
+    )
 
-YES = QMessageBox.StandardButton.Yes
-CANCEL = QMessageBox.StandardButton.Cancel
+    EVENT_SHOW = QEvent.Type.Show
+    SELECTION_EXTENDED = QAbstractItemView.SelectionMode.ExtendedSelection
+    YES = QMessageBox.StandardButton.Yes
+    CANCEL = QMessageBox.StandardButton.Cancel
+    QUESTION_ICON = QMessageBox.Icon.Question
+except ImportError:
+    from PyQt5.QtCore import QAbstractProxyModel, QCoreApplication, QEvent, QObject, QTimer, qWarning
+    from PyQt5.QtWidgets import (
+        QAbstractItemView,
+        QApplication,
+        QMenu,
+        QMessageBox,
+        QPushButton,
+        QTreeView,
+    )
+
+    EVENT_SHOW = QEvent.Show
+    SELECTION_EXTENDED = QAbstractItemView.ExtendedSelection
+    YES = QMessageBox.Yes
+    CANCEL = QMessageBox.Cancel
+    QUESTION_ICON = QMessageBox.Question
 
 
 class SHFILEOPSTRUCTW(ctypes.Structure):
@@ -65,7 +89,9 @@ def is_inside(path, folder):
 def recycle_file(path):
     operation = SHFILEOPSTRUCTW()
     operation.wFunc = FO_DELETE
-    operation.pFrom = path + "\0"
+    # SHFileOperation requires a double-NUL-terminated buffer.
+    source = ctypes.create_unicode_buffer(path + "\0")
+    operation.pFrom = ctypes.cast(source, wintypes.LPCWSTR)
     operation.fFlags = (
         FOF_ALLOWUNDO | FOF_SILENT | FOF_NOERRORUI | FOF_WANTNUKEWARNING
     )
@@ -84,7 +110,7 @@ class DownloadsMenuFilter(QObject):
         self.plugin = plugin
 
     def eventFilter(self, watched, event):
-        if (event.type() == QEvent.Type.Show
+        if (event.type() == EVENT_SHOW
                 and isinstance(watched, QMenu)
                 and watched.parent() == self.view):
             try:
@@ -122,7 +148,7 @@ class BulkDeleteDownloads(mobase.IPlugin):
         if self.downloads_refresh is None:
             qWarning("Bulk delete downloads: Downloads refresh button not found")
         self.downloads_view = view
-        view.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        view.setSelectionMode(SELECTION_EXTENDED)
         self.menu_filter = DownloadsMenuFilter(view, self)
         QApplication.instance().installEventFilter(self.menu_filter)
 
@@ -184,7 +210,7 @@ class BulkDeleteDownloads(mobase.IPlugin):
                 errors.append(tr("Row {row}: could not resolve the download.").format(row=row + 1))
                 continue
             try:
-                # In MO2 2.5.2, downloadPath takes the source-model row.
+                # DownloadPath uses a row from the manager's source model.
                 path = self.organizer.downloadManager().downloadPath(index.row())
             except RuntimeError as error:
                 errors.append(tr("Row {row}: could not resolve the download ({error}).").format(
@@ -226,18 +252,27 @@ class BulkDeleteDownloads(mobase.IPlugin):
         preview = "\n".join(paths[:10])
         if len(paths) > 10:
             preview += "\n" + tr("... and {count} more").format(count=len(paths) - 10)
-        dialog = TaskDialog(
-            view,
-            tr("Delete downloads"),
-            tr("Are you sure you want to delete the selected downloads?"),
-            preview,
-            icon=QMessageBox.Icon.Question,
-            buttons=[
-                TaskDialogButton(mo_tr("Move to the Recycle Bin"), YES),
-                TaskDialogButton(mo_tr("Cancel"), CANCEL),
-            ],
-        )
-        answer = dialog.exec()
+        if TaskDialog is not None:
+            dialog = TaskDialog(
+                view,
+                tr("Delete downloads"),
+                tr("Are you sure you want to delete the selected downloads?"),
+                preview,
+                icon=QUESTION_ICON,
+                buttons=[
+                    TaskDialogButton(mo_tr("Move to the Recycle Bin"), YES),
+                    TaskDialogButton(mo_tr("Cancel"), CANCEL),
+                ],
+            )
+            answer = dialog.exec()
+        else:
+            answer = QMessageBox.question(
+                view,
+                tr("Delete downloads"),
+                tr("Are you sure you want to delete the selected downloads?") + "\n\n" + preview,
+                YES | CANCEL,
+                CANCEL,
+            )
         if answer != YES:
             return
 
