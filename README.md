@@ -82,4 +82,4 @@ A dark Skyrim-inspired theme for Mod Organizer 2, with custom borders, icons, an
 - **Icons:** Some icons are from [Lucide](https://lucide.dev/). Lucide icons are provided under the ISC license; icons derived from Feather also carry the MIT license. See the [icon license notices](themes/Skyrim%20v2/THIRD-PARTY-LICENSES.md).
 - **Skyrim UI assets:** Some graphical assets are modified versions of assets from [Skyrim UI Elements PNG Resources](https://www.nexusmods.com/skyrimspecialedition/mods/82169), uploaded by SanneARBY. The source page identifies Bethesda Game Studios as the owner of the original assets, those assets are subject to Bethesda's rights and are not covered by the stylesheet's GPL license.
 
-![Windows11TitleBar]('https://github.com/Arisinka/mo2-extras/blob/main/src/Skyrim v2.png')
+![Windows11TitleBar](https://github.com/Arisinka/mo2-extras/blob/main/src/Skyrim-v2.png)
