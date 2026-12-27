@@ -1,6 +1,6 @@
-# Mod Organizer 2 Plugins
+# Mod Organizer 2 Plugins and Themes
 
-A collection of small plugins for Mod Organizer 2.
+A collection of plugins and themes for Mod Organizer 2.
 
 ## Development setup
 
@@ -59,3 +59,27 @@ The plugin accepts completed ZIP, RAR and 7Z archives inside the configured Down
 **Compatibility:** Supports MO2 2.4.4 and 2.5.2.
 
 ![BulkDeleteDownloads](https://github.com/Arisinka/mo2-extras/blob/main/src/BulkDeleteDownloads.gif)
+
+## Skyrim v2 Theme
+
+A dark Skyrim-inspired theme for Mod Organizer 2, with custom borders, icons, and controls. The stylesheet uses Qt's `windows11` base style.
+
+**Installation:**
+
+1. Copy `Skyrim v2.qss` and the `Skyrim v2` folder from [themes](themes/) into MO2's `stylesheets` folder. Keep the folder name unchanged, since the stylesheet refers to its files by relative path.
+2. In MO2, open **Settings > Theme** and select **Skyrim v2** under **Style**.
+
+**Known limitations:**
+
+- **Disabled toolbar icons:** A disabled icon may look much like an enabled one. For example, the Update button is unavailable when MO2 is up to date, even if its icon does not look dimmed. QSS cannot assign a separate disabled image to this toolbar action through MO2's icon-loading mechanism.
+- **Filters:** The filter list uses MO2's default state icons instead of the theme's custom checkboxes. MO2 sets these icons in code, so the QSS checkbox indicator rules do not replace them.
+- **Shortcut menu:** The icons inside the Shortcut dropdown retain MO2's own add/remove icons and change based on whether a shortcut exists. MO2 sets these action icons in code when the menu opens, so they cannot be individually replaced through QSS.
+- **Notifications:** MO2 draws the number badge into the notification icon. It cannot be styled separately through QSS.
+
+**Credits and licensing:**
+
+- **Original theme:** Inspired by the [Skyrim theme](https://github.com/nikolay-borzov/modorganizer-themes) by chintsu_kun (nikolay-borzov). The Skyrim v2 stylesheet was written from scratch and is licensed under [GPL-3.0](LICENSE).
+- **Icons:** Some icons are from [Lucide](https://lucide.dev/). Lucide icons are provided under the ISC license; icons derived from Feather also carry the MIT license. See the [icon license notices](themes/Skyrim%20v2/THIRD-PARTY-LICENSES.md).
+- **Skyrim UI assets:** Some graphical assets are modified versions of assets from [Skyrim UI Elements PNG Resources](https://www.nexusmods.com/skyrimspecialedition/mods/82169), uploaded by SanneARBY. The source page identifies Bethesda Game Studios as the owner of the original assets, those assets are subject to Bethesda's rights and are not covered by the stylesheet's GPL license.
+
+![Windows11TitleBar](https://github.com/Arisinka/mo2-extras/blob/main/src/Skyrim v2.png)

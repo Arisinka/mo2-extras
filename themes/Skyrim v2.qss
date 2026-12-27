@@ -1,0 +1,757 @@
+/* mo2-base-style: windows11 */
+/*!*************************************
+    Skyrim v2
+****************************************
+    Author: Arisinka
+    Version: 1.0.0
+    Licence: GNU General Public License v3.0 (https://www.gnu.org/licenses/gpl-3.0.en.html)
+    Url: https://github.com/Arisinka/mo2-extras
+****************************************
+*/
+
+* {
+    outline: 0;
+    selection-color: #D1D1D1;
+}
+
+*:disabled {
+    color: #656565;
+}
+
+LinkLabel {
+    qproperty-linkColor: #CEBE9A;
+}
+
+/* Base and item views */
+
+QWidget {
+    font-size: 13px;
+    color: #D1D1D1;
+    background-color: #0C0D0E;
+}
+
+QAbstractItemView::item:hover,
+QListView::item:hover,
+QTreeWidget::item:hover {
+    color: #FFFFFF;
+    background-color: #242320;
+}
+
+QAbstractItemView::item:selected {
+    color: #FFFFFF;
+    background-color: #5F5F5E;
+}
+
+/* Row heights */
+#modList::item,
+#espList::item,
+#bsaList::item,
+#dataTree::item,
+#savegameList::item,
+QListView::item,
+QTreeWidget::item,
+QTreeView::item {
+    height: 28px;
+    min-height: 28px;
+}
+
+/* Inputs */
+
+QComboBox,
+QAbstractSpinBox {
+    border: 1px solid #5D5D5D;
+    min-height: 24px;
+}
+
+QLineEdit {
+    border: 1px solid #5D5D5D;
+    min-height: 26px;
+    padding-left: 5px;
+}
+
+QLineEdit:hover,
+QLineEdit:focus,
+QComboBox:hover,
+QComboBox:focus,
+QAbstractSpinBox:hover,
+QAbstractSpinBox:focus {
+    border: 1px solid #FFFFFF;
+}
+
+QLineEdit:disabled,
+QComboBox:disabled,
+QAbstractSpinBox:disabled {
+    border: 1px solid #333333;
+}
+
+/* LCD number */
+
+QLCDNumber {
+    border: 1px solid #5D5D5D;
+}
+
+/* ComboBoxes */
+
+QComboBox {
+    padding: 0 24px 2px 8px;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+}
+
+QComboBox::down-arrow {
+    image: url(./Skyrim v2/down-arrow.png);
+    width: 17px;
+    height: 17px;
+}
+
+/* Checkboxes and radio buttons */
+
+QTreeView::indicator,
+QGroupBox::indicator,
+QCheckBox::indicator {
+    border-image: url(./Skyrim v2/check-indicator-unchecked.png) 0 0 0 0 no-repeat no-repeat;
+    width: 17px;
+    height: 17px;
+}
+
+QTreeView::indicator:checked,
+QTreeView::indicator:indeterminate,
+QGroupBox::indicator:checked,
+QGroupBox::indicator:indeterminate,
+QCheckBox::indicator:checked,
+QCheckBox::indicator:indeterminate {
+    image: url(./Skyrim v2/check-indicator-checked.png);
+}
+
+QTreeWidget#bsaList::indicator:checked {
+    border-image: none;
+    image: url(./Skyrim v2/check-indicator-checked-disabled.png);
+    padding: 1px;
+}
+
+QTreeWidget#bsaList::indicator:unchecked {
+    border-image: none;
+    image: url(./Skyrim v2/check-indicator-unchecked-disabled.png);
+    padding: 1px;
+}
+
+QRadioButton::indicator {
+    border-image: url(./Skyrim v2/radio.png) 0 0 0 0 no-repeat no-repeat;
+    width: 16px;
+    height: 16px;
+}
+
+QRadioButton::indicator:checked {
+    image: url(./Skyrim v2/check-indicator-checked.png);
+    border-color: #C7B58A;
+}
+
+/* Numeric components */
+
+QAbstractSpinBox {
+    min-width: 40px;
+}
+
+QAbstractSpinBox::up-button {
+    subcontrol-position: top right;
+}
+
+QAbstractSpinBox::down-button {
+    subcontrol-position: bottom right;
+}
+
+QAbstractSpinBox::up-arrow {
+    image: url(./Skyrim v2/arrow-up.png);
+    width: 9px;
+    height: 9px;
+}
+
+QAbstractSpinBox::down-arrow {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 9px;
+    height: 9px;
+}
+
+/* ToolBar */
+
+QToolBar {
+    border: none;
+}
+
+QToolBar QToolButton {
+    margin: 0 4px;
+}
+
+QToolButton {
+    border: none;
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 3px;
+    min-width: 18px;
+}
+
+QToolButton:hover,
+QToolButton:focus {
+    background-color: #242320;
+}
+
+QToolButton:pressed {
+    background-color: #5F5F5E;
+}
+
+QToolButton::menu-indicator {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 9px;
+    height: 9px;
+}
+
+/* Buttons */
+
+QPushButton {
+    border-image: none;
+    background-color: transparent;
+    border: 2px solid #5D5D5D;
+    border-radius: 6px;
+    min-height: 24px;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    border-color: #D1D1D1;
+}
+
+QDialog QPushButton {
+    border-image: none;
+    border-color: transparent;
+    border-style: solid;
+    border-width: 0 9px;
+    border-radius: 0;
+    padding: 0 6px;
+    margin: 4px;
+    color: #A6A6A6;
+}
+
+QDialog QPushButton:hover {
+    border-image: url(./Skyrim v2/indicator-inner.png) 0 32 no-repeat;
+    color: #FFFFFF;
+}
+
+QPushButton#displayCategoriesBtn {
+    min-height: 19px;
+    min-width: 24px;
+    padding: 0 0 5px 0;
+    font-size: 20px;
+}
+
+QPushButton#browseBinary,
+QPushButton#browseWorkingDirectory,
+QPushButton#browseBaseDirBtn,
+QPushButton#browseDownloadDirBtn,
+QPushButton#browseModDirBtn,
+QPushButton#browseCacheDirBtn,
+QPushButton#browseProfilesDirBtn,
+QPushButton#browseOverwriteDirBtn,
+QPushButton#browseGameDirBtn,
+QToolButton#browseCustomBrowser {
+    border-image: none;
+    background-color: transparent;
+    border: 2px solid #5D5D5D;
+    border-radius: 6px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    margin: 0;
+}
+
+QPushButton#browseBinary:hover,
+QPushButton#browseWorkingDirectory:hover,
+QPushButton#browseBaseDirBtn:hover,
+QPushButton#browseDownloadDirBtn:hover,
+QPushButton#browseModDirBtn:hover,
+QPushButton#browseCacheDirBtn:hover,
+QPushButton#browseProfilesDirBtn:hover,
+QPushButton#browseOverwriteDirBtn:hover,
+QPushButton#browseGameDirBtn:hover,
+QToolButton#browseCustomBrowser:hover {
+    border-color: #D1D1D1;
+}
+
+QPushButton::menu-indicator {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 8px;
+    height: 8px;
+    padding: 0 4px 4px 0;
+}
+
+/* Scrollbars */
+
+QScrollBar:vertical {
+    margin: 18px 0;
+}
+
+QScrollBar:horizontal {
+    margin: 0 18px;
+}
+
+QScrollBar::handle:vertical,
+QScrollBar::handle:horizontal {
+    border: 2px solid #F2F2F2;
+    background-color: #B7B7B8;
+}
+
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    border: none;
+    subcontrol-origin: margin;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 18px;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 18px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    border: 1px solid #CCCCCC;
+    background-color: #4D4D4D;
+}
+
+QScrollBar::up-arrow:vertical {
+    image: url(./Skyrim v2/scrollbar-top.png);
+    width: 18px;
+    height: 18px;
+}
+
+QScrollBar::down-arrow:vertical {
+    image: url(./Skyrim v2/scrollbar-bottom.png);
+    width: 18px;
+    height: 18px;
+}
+
+QScrollBar::right-arrow:horizontal {
+    image: url(./Skyrim v2/scrollbar-right.png);
+    width: 18px;
+    height: 18px;
+}
+
+QScrollBar::left-arrow:horizontal {
+    image: url(./Skyrim v2/scrollbar-left.png);
+    width: 18px;
+    height: 18px;
+}
+
+QScrollBar::add-line:vertical {
+    subcontrol-position: bottom;
+}
+
+QScrollBar::add-line:horizontal {
+    subcontrol-position: right;
+}
+
+QScrollBar::sub-line:vertical {
+    subcontrol-position: top;
+}
+
+QScrollBar::sub-line:horizontal {
+    subcontrol-position: left;
+}
+
+/* Context menus, menu dropdowns */
+
+QMenu::item,
+QMenu QPushButton {
+    border: none;
+    border-radius: 4px;
+    height: 28px;
+    padding: 0 12px 0 4px;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+QMenu::item:selected,
+QMenu QPushButton:hover,
+QMenu QWidget:hover {
+    border: none;
+    background-color: #121212;
+}
+
+QMenu::right-arrow {
+    image: url(./Skyrim v2/arrow-right.png);
+    height: 9px;
+    width: 9px;
+    padding-top: 3px;
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+}
+
+QMenu QPushButton {
+    text-align: left;
+}
+
+QMenu QPushButton::menu-indicator {
+    image: url(./Skyrim v2/arrow-down.png);
+    height: 9px;
+    width: 9px;
+    padding-top: 8px;
+    subcontrol-position: center right;
+}
+
+QMenu QCheckBox {
+    padding: 2px;
+}
+
+QMenu::separator {
+    height: 2px;
+    margin: 5px 0;
+    background-color: #9B9B9B;
+}
+
+/* Tooltips */
+
+QToolTip {
+    color: #D1D1D1;
+    background-color: #0C0D0E;
+}
+
+/* Borders */
+
+QTableView,
+QTreeView,
+ModListView,
+QTreeView::item,
+QTabWidget::pane,
+QStatusBar::item {
+    border: none;
+}
+
+GamebryoSaveGameInfoWidget,
+QListView,
+QGroupBox,
+QTreeWidget#pluginsList,
+#categoriesSplitter > QSplitter,
+QDialog#ProblemsDialog QTreeWidget#problemsWidget,
+QDialog#ProblemsDialog QTextBrowser#descriptionText,
+QFrame#gameFrame {
+    border-image: url(./Skyrim v2/border-image.png) 32 repeat;
+    border: 20px solid transparent;
+}
+
+QMenu,
+QToolTip {
+    border-image: url(./Skyrim v2/border-image.png) 32 repeat;
+    border-width: 14px;
+}
+
+/* Tables and headers */
+
+QHeaderView::section {
+    border-style: solid;
+    border-color: #9B9B9B;
+    background-color: transparent;
+    height: 30px;
+    font-weight: bold;
+}
+
+QHeaderView::section:hover {
+    background: #121212;
+    color: #FFFFFF;
+}
+
+QHeaderView::up-arrow,
+QHeaderView::down-arrow {
+    subcontrol-origin: content;
+    subcontrol-position: center right;
+    margin-right: 6px;
+}
+
+QHeaderView::up-arrow {
+    image: url(./Skyrim v2/arrow-up.png);
+    width: 8px;
+    height: 8px;
+}
+
+QHeaderView::down-arrow {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 8px;
+    height: 8px;
+}
+
+/* Icons in treeview */
+
+QTreeView::branch:closed:has-children {
+    image: url(./Skyrim v2/arrow-right.png);
+    padding: 0 5px;
+}
+
+QTreeView::branch:open:has-children {
+    image: url(./Skyrim v2/arrow-down.png);
+    padding: 0 5px;
+}
+
+/* Edit categories panel */
+
+QHeaderView::section:horizontal {
+    border-bottom-width: 2px;
+}
+
+QHeaderView::section:vertical {
+    border-right-width: 2px;
+}
+
+QTreeView QHeaderView::section {
+    border-width: 0 0 2px 0;
+}
+
+QDialog#CategoriesDialog QListWidget#nexusCategoryList {
+    border: none;
+    border-width: 0;
+    border-image: none;
+    background-color: transparent;
+}
+
+/* Group boxes (Filters) */
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 25px;
+    top: -4px;
+    padding: 0 4px;
+}
+
+QGroupBox#categoriesGroup {
+    padding-top: -15px;
+}
+
+/* Tab bars */
+
+QTabBar {
+    font-size: 14px;
+    font-weight: bold;
+    color: #A6A6A6;
+    text-transform: uppercase;
+}
+
+QTabBar::tab {
+    border-color: transparent;
+    border-style: solid;
+    border-width: 0 12px;
+    padding: 4px 8px;
+}
+
+QTabBar::tab:first {
+    margin-left: 10px;
+}
+
+QTabBar::tab:selected {
+    border-image: url(./Skyrim v2/indicator-outer.png) 0 32 stretch;
+    color: #FFFFFF;
+}
+
+QTabBar::tab:hover {
+    color: #FFFFFF;
+}
+
+/* Plugin settings panel */
+
+QWidget#pluginDescription {
+    border-bottom: 2px solid #999999;
+}
+
+QTreeWidget#pluginSettingsList {
+    border-top: 2px solid #999999;
+}
+
+QWidget#pluginWidget,
+QWidget#pluginDescription,
+QTreeWidget#pluginSettingsList,
+QLabel#noPluginLabel {
+    border-left: 2px solid #999999;
+    border-right: 2px solid #999999;
+}
+
+/* Log */
+
+LogList {
+    border-top: 2px solid #D1D1D1;
+    padding: 0 25px;
+}
+
+QDockWidget {
+    titlebar-close-icon: none;
+    titlebar-normal-icon: none;
+}
+
+QDockWidget::close-button,
+QDockWidget::float-button {
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    width: 22px;
+    height: 22px;
+}
+
+QDockWidget::close-button {
+    image: url(./Skyrim v2/icons/dock-close.svg);
+    padding: 2px;
+    margin: 10px;
+}
+
+QDockWidget::close-button:hover,
+QDockWidget::float-button:hover {
+    background: #242320;
+}
+
+QDockWidget::float-button {
+    image: url(./Skyrim v2/icons/dock-float.svg);
+    margin: 10px;
+    padding: 3px;
+}
+
+/* Toolbar icons */
+
+#actionAdd_Profile {
+    qproperty-icon: url(./Skyrim v2/icons/actionAdd_Profile.svg);
+}
+
+#actionChange_Game {
+    qproperty-icon: url(./Skyrim v2/icons/actionChange_Game.svg);
+}
+
+#actionEndorseMO {
+    qproperty-icon: url(./Skyrim v2/icons/actionEndorseMO.svg);
+}
+
+#actionHelp {
+    qproperty-icon: url(./Skyrim v2/icons/actionHelp.svg);
+}
+
+#actionInstallMod {
+    qproperty-icon: url(./Skyrim v2/icons/actionInstallMod.svg);
+}
+
+#actionModPage {
+    qproperty-icon: url(./Skyrim v2/icons/actionModPage.svg);
+}
+
+#actionModify_Executables {
+    qproperty-icon: url(./Skyrim v2/icons/actionModify_Executables.svg);
+}
+
+#actionNexus {
+    qproperty-icon: url(./Skyrim v2/icons/actionModPage.svg);
+}
+
+#actionNotifications {
+    qproperty-icon: url(./Skyrim v2/icons/actionNotifications.svg);
+}
+
+#actionSettings {
+    qproperty-icon: url(./Skyrim v2/icons/actionSettings.svg);
+}
+
+#actionTool {
+    qproperty-icon: url(./Skyrim v2/icons/actionTool.svg);
+}
+
+#actionUpdate {
+    qproperty-icon: url(./Skyrim v2/icons/actionUpdate.svg);
+}
+
+#action_Refresh {
+    qproperty-icon: url(./Skyrim v2/icons/action_Refresh.svg);
+}
+
+#startButton {
+    qproperty-icon: url(./Skyrim v2/icons/startButton.png);
+}
+
+#linkButton {
+    qproperty-icon: url(./Skyrim v2/icons/linkButton.svg);
+    icon-size: 14px;
+}
+
+/* Profile icons */
+
+#listOptionsBtn {
+    qproperty-icon: url(./Skyrim v2/icons/listOptionsBtn.svg);
+}
+
+#openFolderMenu {
+    qproperty-icon: url(./Skyrim v2/icons/openFolderMenu.svg);
+    icon-size: 14px;
+}
+
+#restoreModsButton, #restoreButton {
+    qproperty-icon: url(./Skyrim v2/icons/restoreModsButton.svg);
+    icon-size: 14px;
+}
+
+#saveModsButton, #saveButton {
+    qproperty-icon: url(./Skyrim v2/icons/saveModsButton.svg);
+    icon-size: 14px;
+}
+
+/* Refresh, clear, and utility icons */
+
+#refreshButton, #btnRefreshData, #dataTabRefresh, #btnRefreshDownloads, #refresh {
+    qproperty-icon: url(./Skyrim v2/icons/action_Refresh.svg);
+}
+
+#nexusDisconnect {
+    qproperty-icon: url(./Skyrim v2/icons/nexusDisconnect.svg);
+}
+
+#clearCacheButton, #revokeNexusAuthButton, #clearFiltersButton {
+    qproperty-icon: url(./Skyrim v2/icons/clear.svg);
+}
+
+/* Instance Manager icons */
+
+#InstanceManagerDialog #createNew {
+    qproperty-icon: url(./Skyrim v2/icons/createNew.svg);
+}
+
+#InstanceManagerDialog #deleteInstance {
+    qproperty-icon: url(./Skyrim v2/icons/deleteInstance.svg);
+}
+
+#InstanceManagerDialog #switchToInstance {
+    qproperty-icon: url(./Skyrim v2/icons/switchToInstance.svg);
+}
+
+/* Executables icons */
+
+#EditExecutablesDialog #add {
+    qproperty-icon: url(./Skyrim v2/icons/createNew.svg);
+}
+
+#EditExecutablesDialog #remove {
+    qproperty-icon: url(./Skyrim v2/icons/remove.svg);
+}
+
+#EditExecutablesDialog #up {
+    qproperty-icon: url(./Skyrim v2/icons/up.svg);
+}
+
+#EditExecutablesDialog #down {
+    qproperty-icon: url(./Skyrim v2/icons/down.svg);
+}
+
+#EditExecutablesDialog #reset {
+    qproperty-icon: url(./Skyrim v2/icons/clear.svg);
+}
