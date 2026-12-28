@@ -1,4 +1,3 @@
-/* mo2-base-style: windows11 */
 /*!*************************************
     Skyrim v2
 ****************************************
@@ -25,9 +24,20 @@ LinkLabel {
 /* Base and item views */
 
 QWidget {
-    font-size: 13px;
     color: #D1D1D1;
     background-color: #0C0D0E;
+}
+
+QLabel,
+QAbstractButton,
+QAbstractItemView,
+QComboBox,
+QGroupBox,
+QLineEdit,
+QMenu,
+QMenuBar,
+QMenu QPushButton {
+    font-size: 13px;
 }
 
 QAbstractItemView::item:hover,
@@ -42,15 +52,23 @@ QAbstractItemView::item:selected {
     background-color: #5F5F5E;
 }
 
+QMainWindow#MainWindow {
+    min-height: 700px;
+}
+
+QSplitter#categoriesSplitter {
+    min-height: 500px;
+}
+
+QTreeView,
+QListView {
+    qproperty-alternatingRowColors: false;
+}
+
 /* Row heights */
-#modList::item,
-#espList::item,
-#bsaList::item,
-#dataTree::item,
-#savegameList::item,
+QTreeView::item,
 QListView::item,
-QTreeWidget::item,
-QTreeView::item {
+QTreeWidget::item {
     height: 28px;
     min-height: 28px;
 }
@@ -80,9 +98,20 @@ QAbstractSpinBox:focus {
 
 QLineEdit:disabled,
 QComboBox:disabled,
-QAbstractSpinBox:disabled {
+QAbstractSpinBox:disabled,
+QLineEdit:read-only:enabled {
     border: 1px solid #333333;
 }
+
+QPlainTextEdit {
+    selection-background-color: #5F5F5E;
+    selection-color: #FFFFFF;
+}
+
+/* If you want to see placeholder text in the notes field, uncomment the following block (by default the placeholder is black and only the background is preserved after the dialog is displayed again) */
+/* QLineEdit#comments {
+    background-color: #D1D1D1;
+} */
 
 /* LCD number */
 
@@ -94,6 +123,7 @@ QLCDNumber {
 
 QComboBox {
     padding: 0 24px 2px 8px;
+    combobox-popup: 0;
 }
 
 QComboBox::drop-down {
@@ -114,7 +144,7 @@ QComboBox::down-arrow {
 QTreeView::indicator,
 QGroupBox::indicator,
 QCheckBox::indicator {
-    border-image: url(./Skyrim v2/check-indicator-unchecked.png) 0 0 0 0 no-repeat no-repeat;
+    image: url(./Skyrim v2/checkbox-unchecked.png);
     width: 17px;
     height: 17px;
 }
@@ -125,36 +155,68 @@ QGroupBox::indicator:checked,
 QGroupBox::indicator:indeterminate,
 QCheckBox::indicator:checked,
 QCheckBox::indicator:indeterminate {
-    image: url(./Skyrim v2/check-indicator-checked.png);
+    image: url(./Skyrim v2/checkbox-checked.png);
+}
+
+QCheckBox::indicator:disabled {
+    image: url(./Skyrim v2/checkbox-unchecked-disabled.png);
+}
+
+QCheckBox::indicator:checked:disabled,
+QCheckBox::indicator:indeterminate:disabled {
+    image: url(./Skyrim v2/checkbox-checked-disabled.png);
 }
 
 QTreeWidget#bsaList::indicator:checked {
     border-image: none;
-    image: url(./Skyrim v2/check-indicator-checked-disabled.png);
-    padding: 1px;
+    image: url(./Skyrim v2/checkbox-checked-disabled.png);
 }
 
 QTreeWidget#bsaList::indicator:unchecked {
     border-image: none;
-    image: url(./Skyrim v2/check-indicator-unchecked-disabled.png);
-    padding: 1px;
+    image: url(./Skyrim v2/checkbox-unchecked-disabled.png);
 }
 
 QRadioButton::indicator {
-    border-image: url(./Skyrim v2/radio.png) 0 0 0 0 no-repeat no-repeat;
-    width: 16px;
-    height: 16px;
+    image: url(./Skyrim v2/radiobutton-unchecked.png);
+    width: 17px;
+    height: 17px;
 }
 
 QRadioButton::indicator:checked {
-    image: url(./Skyrim v2/check-indicator-checked.png);
-    border-color: #C7B58A;
+    image: url(./Skyrim v2/radiobutton-checked.png);
+}
+
+QRadioButton::indicator:disabled {
+    image: url(./Skyrim v2/radiobutton-unchecked-disabled.png);
+}
+
+QRadioButton::indicator:checked:disabled {
+    image: url(./Skyrim v2/radiobutton-checked-disabled.png);
+}
+
+QTreeView#modList::indicator,
+QTreeView#espList::indicator {
+    margin-left: -3px;
+}
+
+QCheckBox:hover,
+QRadioButton:hover {
+    color: #FFFFFF;
 }
 
 /* Numeric components */
 
 QAbstractSpinBox {
     min-width: 40px;
+}
+
+QAbstractSpinBox::up-button,
+QAbstractSpinBox::down-button {
+    width: 14px;
+    subcontrol-origin: padding;
+    background-color: transparent;
+    border: none;
 }
 
 QAbstractSpinBox::up-button {
@@ -167,14 +229,22 @@ QAbstractSpinBox::down-button {
 
 QAbstractSpinBox::up-arrow {
     image: url(./Skyrim v2/arrow-up.png);
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
 }
 
 QAbstractSpinBox::down-arrow {
     image: url(./Skyrim v2/arrow-down.png);
-    width: 9px;
-    height: 9px;
+    width: 7px;
+    height: 7px;
+}
+
+/* MenuBar */
+
+QMenuBar::item:selected {
+    background-color: #242320;
+    color: #FFFFFF;
+    border-radius: 4px;
 }
 
 /* ToolBar */
@@ -184,35 +254,45 @@ QToolBar {
 }
 
 QToolBar QToolButton {
-    margin: 0 4px;
-}
-
-QToolButton {
     border: none;
-    background-color: transparent;
-    border-radius: 6px;
-    padding: 3px;
-    min-width: 18px;
+    padding: 4px;
 }
 
-QToolButton:hover,
-QToolButton:focus {
+QToolBar QToolButton:hover,
+QToolBar QToolButton:focus {
     background-color: #242320;
 }
 
-QToolButton:pressed {
+QToolBar QToolButton:pressed {
     background-color: #5F5F5E;
 }
 
-QToolButton::menu-indicator {
-    image: url(./Skyrim v2/arrow-down.png);
+QToolBar QToolButton::menu-indicator {
     width: 9px;
     height: 9px;
 }
 
 /* Buttons */
 
-QPushButton {
+QToolButton::menu-indicator {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 7px;
+    height: 7px;
+}
+
+QToolButton {
+    border: none;
+    background-color: transparent;
+    border-radius: 6px;
+    padding: 2px;
+    min-width: 18px;
+}
+
+QPushButton,
+QToolButton#openInExplorer,
+TextEditorToolbar QToolButton[text="Open in Explorer"],
+QToolButton#previewPluginButton,
+QToolButton#imagesExplore {
     border-image: none;
     background-color: transparent;
     border: 2px solid #5D5D5D;
@@ -223,11 +303,17 @@ QPushButton {
     font-weight: bold;
 }
 
-QPushButton:hover {
+QPushButton:hover,
+TextEditorToolbar QToolButton[text="Save"]:hover,
+TextEditorToolbar QToolButton[text="Word wrap"]:hover {
     border-color: #D1D1D1;
 }
 
-QDialog QPushButton {
+QDialog QPushButton,
+QToolButton#openInExplorer,
+TextEditorToolbar QToolButton[text="Open in Explorer"],
+QToolButton#previewPluginButton,
+QToolButton#imagesExplore {
     border-image: none;
     border-color: transparent;
     border-style: solid;
@@ -238,7 +324,11 @@ QDialog QPushButton {
     color: #A6A6A6;
 }
 
-QDialog QPushButton:hover {
+QDialog QPushButton:hover,
+QToolButton#openInExplorer:hover,
+TextEditorToolbar QToolButton[text="Open in Explorer"]:hover,
+QToolButton#previewPluginButton:hover,
+QToolButton#imagesExplore:hover {
     border-image: url(./Skyrim v2/indicator-inner.png) 0 32 no-repeat;
     color: #FFFFFF;
 }
@@ -283,20 +373,106 @@ QToolButton#browseCustomBrowser:hover {
     border-color: #D1D1D1;
 }
 
+QPushButton:disabled,
+QToolButton:disabled,
+QToolButton#openInExplorer:disabled,
+TextEditorToolbar QToolButton[text="Open in Explorer"]:disabled,
+QToolButton#previewPluginButton:disabled,
+QToolButton#imagesExplore:disabled {
+    color: #656565;
+}
+
+QPushButton:disabled {
+    border-color: #333333;
+}
+
+QDialog QPushButton:disabled {
+    border-color: transparent;
+}
+
+QPushButton#browseBinary:disabled,
+QPushButton#browseWorkingDirectory:disabled,
+QPushButton#browseBaseDirBtn:disabled,
+QPushButton#browseDownloadDirBtn:disabled,
+QPushButton#browseModDirBtn:disabled,
+QPushButton#browseCacheDirBtn:disabled,
+QPushButton#browseProfilesDirBtn:disabled,
+QPushButton#browseOverwriteDirBtn:disabled,
+QPushButton#browseGameDirBtn:disabled,
+QToolButton#browseCustomBrowser:disabled,
+TextEditorToolbar QToolButton[text="Save"]:disabled,
+TextEditorToolbar QToolButton[text="Word wrap"]:disabled {
+    border-color: #333333;
+}
+
 QPushButton::menu-indicator {
     image: url(./Skyrim v2/arrow-down.png);
-    width: 8px;
-    height: 8px;
-    padding: 0 4px 4px 0;
+    height: 9px;
+    width: 9px;
+    padding: 8px 4px 4px 0;
+    subcontrol-position: center right;
+}
+
+TextEditorToolbar QToolButton[text="Save"],
+TextEditorToolbar QToolButton[text="Word wrap"] {
+    qproperty-iconSize: 0px 0px;
+    border-image: none;
+    background-color: transparent;
+    border: 2px solid #5D5D5D;
+    border-radius: 6px;
+    min-width: 16px;
+    max-width: 16px;
+    min-height: 16px;
+    max-height: 16px;
+    padding: 3px;
+}
+
+TextEditorToolbar QToolButton[text="Save"] {
+    image: url(./Skyrim v2/icons/save.svg);
+}
+
+TextEditorToolbar QToolButton[text="Word wrap"] {
+    image: url(./Skyrim v2/icons/word-wrap.svg);
+}
+
+QToolButton#overwriteExpander::down-arrow,
+QToolButton#overwrittenExpander::down-arrow,
+QToolButton#noConflictExpander::down-arrow {
+    image: url(./Skyrim v2/arrow-down.png);
+    padding: 8px 5px 5px 5px;
+}
+
+QToolButton#overwriteExpander::right-arrow,
+QToolButton#overwrittenExpander::right-arrow,
+QToolButton#noConflictExpander::right-arrow {
+    image: url(./Skyrim v2/arrow-right.png);
+    padding: 8px 5px 5px 5px;
+}
+
+QToolButton {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    min-width: 18px;
+}
+
+QToolButton:hover {
+    background-color: #242320;
+}
+
+QToolButton:pressed {
+    background-color: #5F5F5E;
 }
 
 /* Scrollbars */
 
 QScrollBar:vertical {
+    width: 10px;
     margin: 18px 0;
 }
 
 QScrollBar:horizontal {
+    height: 10px;
     margin: 0 18px;
 }
 
@@ -378,7 +554,6 @@ QMenu QPushButton {
     border-radius: 4px;
     height: 28px;
     padding: 0 12px 0 4px;
-    font-size: 13px;
     font-weight: normal;
 }
 
@@ -402,14 +577,6 @@ QMenu QPushButton {
     text-align: left;
 }
 
-QMenu QPushButton::menu-indicator {
-    image: url(./Skyrim v2/arrow-down.png);
-    height: 9px;
-    width: 9px;
-    padding-top: 8px;
-    subcontrol-position: center right;
-}
-
 QMenu QCheckBox {
     padding: 2px;
 }
@@ -431,8 +598,6 @@ QToolTip {
 
 QTableView,
 QTreeView,
-ModListView,
-QTreeView::item,
 QTabWidget::pane,
 QStatusBar::item {
     border: none;
@@ -445,7 +610,13 @@ QTreeWidget#pluginsList,
 #categoriesSplitter > QSplitter,
 QDialog#ProblemsDialog QTreeWidget#problemsWidget,
 QDialog#ProblemsDialog QTextBrowser#descriptionText,
-QFrame#gameFrame {
+QFrame#gameFrame,
+TextEditor,
+HTMLEditor,
+QPlainTextEdit,
+QTreeView#overwriteTree,
+QTreeView#overwrittenTree,
+QTreeView#noConflictTree {
     border-image: url(./Skyrim v2/border-image.png) 32 repeat;
     border: 20px solid transparent;
 }
@@ -473,9 +644,9 @@ QHeaderView::section:hover {
 
 QHeaderView::up-arrow,
 QHeaderView::down-arrow {
+    margin-right: 6px;
     subcontrol-origin: content;
     subcontrol-position: center right;
-    margin-right: 6px;
 }
 
 QHeaderView::up-arrow {
@@ -488,6 +659,10 @@ QHeaderView::down-arrow {
     image: url(./Skyrim v2/arrow-down.png);
     width: 8px;
     height: 8px;
+}
+
+QTreeView::item:disabled {
+    border: none;
 }
 
 /* Icons in treeview */
@@ -523,18 +698,53 @@ QDialog#CategoriesDialog QListWidget#nexusCategoryList {
     background-color: transparent;
 }
 
+QTableWidget {
+    selection-background-color: #5F5F5E;
+}
+
+QTableCornerButton,
+QTableCornerButton::section {
+    background-color: #0C0D0E;
+    border: none;
+}
+
 /* Group boxes (Filters) */
 
+QGroupBox {
+    min-width: 150px;
+}
+
 QGroupBox::title {
-    subcontrol-origin: margin;
-    subcontrol-position: top left;
     left: 25px;
     top: -4px;
     padding: 0 4px;
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
 }
 
 QGroupBox#categoriesGroup {
     padding-top: -15px;
+}
+
+#workaroundTab QGroupBox#groupBox {
+    min-height: 97px;
+}
+
+/* Lists (Images tab) */
+
+QListWidget {
+    selection-background-color: #5F5F5E;
+    selection-color: #FFFFFF;
+}
+
+QTreeWidget {
+    selection-background-color: #FFFFFF;
+    selection-color: #FFFFFF;
+}
+
+QListView::item:focus {
+    color: #FFFFFF;
+    background-color: #5F5F5E;
 }
 
 /* Tab bars */
@@ -566,6 +776,42 @@ QTabBar::tab:hover {
     color: #FFFFFF;
 }
 
+QTabBar::scroller {
+    width: 60px;
+}
+
+QTabBar QToolButton::right-arrow {
+    image: url(./Skyrim v2/arrow-right.png);
+    width: 8px;
+    height: 8px;
+    padding: 5px;
+    margin: 5px;
+}
+
+QTabBar QToolButton::left-arrow {
+    image: url(./Skyrim v2/arrow-left.png);
+    width: 8px;
+    height: 8px;
+    padding: 5px;
+    margin: 5px;
+    border: none;
+}
+
+QTabBar::tear {
+    background-color: transparent;
+    border: none;
+}
+
+QTabBar QToolButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+}
+
+QTabBar QToolButton:hover {
+    background-color: #242320;
+}
+
 /* Plugin settings panel */
 
 QWidget#pluginDescription {
@@ -574,6 +820,7 @@ QWidget#pluginDescription {
 
 QTreeWidget#pluginSettingsList {
     border-top: 2px solid #999999;
+    padding: 10px;
 }
 
 QWidget#pluginWidget,
@@ -620,6 +867,85 @@ QDockWidget::float-button {
     image: url(./Skyrim v2/icons/dock-float.svg);
     margin: 10px;
     padding: 3px;
+}
+
+/* Instance manager dialog*/
+
+QDialog#InstanceManagerDialog QListView#list {
+    min-width: 210px;
+}
+
+/* Modify executables dialog */
+
+QDialog#EditExecutablesDialog {
+    min-height: 410px;
+}
+
+/* Settings dialog */
+
+QDialog#SettingsDialog {
+    min-width: 700px;
+    min-height: 660px;
+}
+
+/* Delete dialog */
+
+QDialog#TaskDialog QCommandLinkButton,
+QDialog#TaskDialog QCommandLinkButton:hover,
+QDialog#TaskDialog QCommandLinkButton:focus,
+QDialog#TaskDialog QCommandLinkButton:pressed {
+    border-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+QDialog#TaskDialog QToolButton#detailsExpander {
+    border: none;
+    background-color: transparent;
+    max-width: 90px;
+    text-align: left;
+}
+
+QDialog#TaskDialog QToolButton#detailsExpander::right-arrow {
+    image: url(./Skyrim v2/arrow-right.png);
+    width: 8px;
+    height: 8px;
+    padding-top: 3px;
+    subcontrol-position: center left;
+    left: 4px;
+}
+
+QDialog#TaskDialog QToolButton#detailsExpander::down-arrow {
+    image: url(./Skyrim v2/arrow-down.png);
+    width: 8px;
+    height: 8px;
+    padding-top: 3px;
+    subcontrol-position: center left;
+    left: 4px;
+}
+
+/* Progress bar */
+
+QProgressBar {
+    border: 1px solid #5D5D5D;
+    background-color: #0C0D0E;
+    color: #FFFFFF;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #655A42;
+}
+
+QStatusBar QProgressBar {
+    border-image: url(./Skyrim v2/loader.png) 8 45 8 45 stretch;
+    border: 3px solid transparent;
+    border-width: 3px 16px;
+    min-height: 12px;
+}
+
+QStatusBar QProgressBar::chunk {
+    background-color: #655A42;
 }
 
 /* Toolbar icons */
@@ -716,7 +1042,52 @@ QDockWidget::float-button {
     qproperty-icon: url(./Skyrim v2/icons/nexusDisconnect.svg);
 }
 
-#clearCacheButton, #revokeNexusAuthButton, #clearFiltersButton {
+QMenu#menuView::indicator:checked,
+QMenu#menuToolbars::indicator:checked {
+    image: url(./Skyrim v2/icons/check.svg);
+    width: 17px;
+    height: 17px;
+}
+
+QToolButton#activateESP {
+    qproperty-icon: url(./Skyrim v2/arrow-right.png);
+}
+
+QToolButton#deactivateESP {
+    qproperty-icon: url(./Skyrim v2/arrow-left.png);
+}
+
+QDialog#ModInfoDialog QPushButton#visitNexus {
+    qproperty-icon: url(./Skyrim v2/icons/actionModPage.svg);
+}
+
+QDialog#ModInfoDialog QPushButton#endorse {
+    qproperty-icon: url(./Skyrim v2/icons/actionEndorseMO.svg);
+}
+
+QDialog#ModInfoDialog QPushButton#track {
+    qproperty-icon: url(./Skyrim v2/icons/track.svg);
+}
+
+#clearCacheButton, 
+#revokeNexusAuthButton, 
+#clearFiltersButton,
+#EditExecutablesDialog #reset,
+QLineEdit#modFilterEdit QToolButton,
+QLineEdit#espFilterEdit QToolButton,
+QLineEdit#dataTabFilter QToolButton,
+QLineEdit#downloadFilterEdit QToolButton,
+QLineEdit#gamesFilter QToolButton,
+QLineEdit#pluginFilterEdit QToolButton,
+QLineEdit#overwriteLineEdit QToolButton,
+QLineEdit#overwrittenLineEdit QToolButton,
+QLineEdit#noConflictLineEdit QToolButton,
+QLineEdit#conflictsAdvancedFilter QToolButton,
+QLineEdit#imagesFilter QToolButton,
+QLineEdit#textFileFilter QToolButton,
+QLineEdit#iniFileFilter QToolButton,
+QDialog#InstanceManagerDialog QLineEdit#filter QToolButton,
+QDialog#ListDialog QLineEdit#filterEdit QToolButton {
     qproperty-icon: url(./Skyrim v2/icons/clear.svg);
 }
 
@@ -750,8 +1121,4 @@ QDockWidget::float-button {
 
 #EditExecutablesDialog #down {
     qproperty-icon: url(./Skyrim v2/icons/down.svg);
-}
-
-#EditExecutablesDialog #reset {
-    qproperty-icon: url(./Skyrim v2/icons/clear.svg);
 }
