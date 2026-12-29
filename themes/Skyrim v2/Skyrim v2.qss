@@ -2,7 +2,7 @@
     Skyrim v2
 ****************************************
     Author: Arisinka
-    Version: 1.0.0
+    Version: 1.0.1
     Licence: GNU General Public License v3.0 (https://www.gnu.org/licenses/gpl-3.0.en.html)
     Url: https://github.com/Arisinka/mo2-extras
 ****************************************
@@ -63,6 +63,11 @@ QSplitter#categoriesSplitter {
 QTreeView,
 QListView {
     qproperty-alternatingRowColors: false;
+}
+
+QTreeView {
+    selection-background-color: #5F5F5E;
+    selection-color: #FFFFFF;
 }
 
 /* Row heights */
@@ -480,6 +485,8 @@ QScrollBar::handle:vertical,
 QScrollBar::handle:horizontal {
     border: 2px solid #F2F2F2;
     background-color: #B7B7B8;
+    min-height: 28px;
+    min-width: 28px;
 }
 
 QScrollBar::add-line,

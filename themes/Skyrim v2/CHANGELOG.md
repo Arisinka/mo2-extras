@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+### 1.0.1
+
+- Added minimum scrollbar handle sizes so the handles remain usable in mod lists containing thousands of entries.
+- Added consistent QTreeView selection colors for custom and proxied mod-list views (True Folders plugin).
+
+## 1.0.0
+
+Initial release.
 
 ### Skyrim v2
 
